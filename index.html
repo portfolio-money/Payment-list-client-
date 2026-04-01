@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getaway & Process | RSA Ledger</title>
+    <style>
+        :root {
+            --main-blue: #003366;
+            --success: #28a745;
+            --pending: #f39c12;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--main-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Header */
+        header {
+            background: var(--main-blue);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Main Container */
+        .wrapper {
+            max-width: 100%;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .live-bar {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            border-left: 5px solid var(--main-blue);
+        }
+
+        /* Search Input */
+        .search-field {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        /* Table Responsive Container */
+        .table-scroll {
+            overflow-x: auto; /* Swi endla leswaku u kota ku purindla loko swi ri swikulu */
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px; /* Swi tiyisisa leswaku vuxokoxoko a byi tsemiwi */
+        }
+
+        th {
+            background: #f8f9fa;
+            color: var(--main-blue);
+            text-align: left;
+            padding: 15px;
+            font-size: 0.8rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 0.95rem;
+            white-space: nowrap; /* Swi alela leswaku text yi ya ehansi */
+        }
+
+        .name-cell { font-weight: bold; color: #333; }
+        .amount-cell { font-weight: bold; font-family: monospace; }
+
+        /* Status Tags */
+        .status {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .done { background: #e6fffa; color: var(--success); }
+        .wait { background: #fffaf0; color: var(--pending); animation: blink 1.5s infinite; }
+
+        @keyframes blink { 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <h3 id="load-msg">Initializing System...</h3>
+    </div>
+
+    <header>
+        <h2 style="margin:0; font-size: 1.3rem;">GETAWAY & PROCESS PROGRAMMING</h2>
+        <small>Official South Africa Reality Account</small>
+    </header>
+
+    <div class="wrapper">
+        <div class="live-bar">
+            <div><strong>SERVER:</strong> <span style="color:var(--success)">CONNECTED</span></div>
+            <div id="live-time">00:00:00</div>
+        </div>
+
+        <input type="text" id="search" class="search-field" placeholder="Search Client Name...">
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>CLIENT IDENTITY</th>
+                        <th>PROFIT AMOUNT (ZAR)</th>
+                        <th>DATE</th>
+                        <th>GATEWAY STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="data-list">
+                    <tr style="background: #fffdf5;">
+                        <td class="name-cell">lous c</td>
+                        <td class="amount-cell" style="color: var(--pending);"> R2,015,000.00</td>
+                        <td class="live-date">01 April 2026</td>
+                        <td><span class="status wait">PENDING</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // 1. Loading sequence
+        const msgs = [
+            "2023/2024/2025/2026 List of Payment",
+            "Welcome to Getaway and Process Programing",
+            "Loading Database...",
+            "System Ready"
+        ];
+        let mIdx = 0;
+        const interval = setInterval(() => {
+            if(mIdx < msgs.length) {
+                document.getElementById('load-msg').innerText = msgs[mIdx];
+                mIdx++;
+            } else {
+                clearInterval(interval);
+                document.getElementById('loader').style.display = 'none';
+            }
+        }, 1200);
+
+        // 2. Clock & Date
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-time').innerText = now.toLocaleTimeString('en-ZA');
+            const dates = document.querySelectorAll('.live-date');
+            dates.forEach(d => d.innerText = now.toLocaleDateString('en-ZA', {day:'2-digit', month:'short', year:'numeric'}));
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 3. Generate 119 records
+        const sur = ["Van Wyk", "Smith", "Botha", "Williams", "Pretorius", "Du Plessis", "Venter", "Fourie", "Steyn", "Coetzee", "Meyer", "Kruger"];
+        const list = document.getElementById('data-list');
+
+        for(let i=0; i<119; i++) {
+            const name = sur[Math.floor(Math.random()*sur.length)] + " " + String.fromCharCode(65+Math.floor(Math.random()*26)) + ".";
+            const val = (Math.random()*(98546497-20000646)+20000646).toLocaleString('en-ZA', {minimumFractionDigits:2});
+            const d = new Date(); d.setMonth(d.getMonth() - Math.floor(Math.random()*12));
+            
+            const row = `
+                <tr>
+                    <td class="name-cell">${name}</td>
+                    <td class="amount-cell">R ${val}</td>
+                    <td>${d.toLocaleDateString('en-ZA', {day:'2-digit', month:'short', year:'numeric'})}</td>
+                    <td><span class="status done">SUCCESSFUL</span></td>
+                </tr>
+            `;
+            list.innerHTML += row;
+        }
+
+        // 4. Search
+        document.getElementById('search').addEventListener('keyup', function() {
+            let f = this.value.toLowerCase();
+            let r = list.getElementsByTagName('tr');
+            for(let i=0; i<r.length; i++) {
+                r[i].style.display = r[i].innerText.toLowerCase().includes(f) ? "" : "none";
+            }
+        });
+    </script>
+</body>
+</html>
